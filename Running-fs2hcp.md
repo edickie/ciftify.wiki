@@ -2,13 +2,15 @@
 
 will convert any freeserfer output directory into an HCP (cifti space) output directory
 
+```
 Usage:
-`fs2hcp --FSpath=${SUBJECTS_DIR} --HCPpath=${HCP_DATA} --subject=<subid>`
+fs2hcp --FSpath=${SUBJECTS_DIR} --HCPpath=${HCP_DATA} --subject=<subid>`
 
 Arguments:
   $SUBJECTS_DIR      The freesurfer subjects directory (usually set to the ${SUBJECTS_DIR} environment variable)
   $HCP_DATA          The hcp data directory (usually set to the ${HCP_DATA} environment variable)
   subid              The subject id to convert
+```
 
 ## fs2hcp outputs
 
