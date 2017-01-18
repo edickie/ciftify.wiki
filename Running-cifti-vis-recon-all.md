@@ -1,5 +1,5 @@
 
- ## A little fancier, running on a cluster using gnu-parallel
+## A little fancier, running on a cluster using gnu-parallel
 
 cifti-vis-recon-all is pretty input-output intensive. Which tends to make everything slower on a large cluster. (and cluster administrators very mad at you).  So this script uses "Ramdisk" on scinet to write a bunch of the files to RAM, which make scinet much happier.
 
