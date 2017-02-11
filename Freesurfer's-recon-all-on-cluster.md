@@ -17,6 +17,7 @@ NIIDIR=${SCRATCH}/myproject/inputs/
 module load gnu-parallel/20140622
 module load /home/a/arisvoin/edickie/quarantine/modules/edickie_quarantine
 module load freesurfer/5.3.0
+module load python ## you need any version of python loaded for qbatch to work
 module load qbatch
 export SUBJECTS_DIR=${SCRATCH}/myproject/FSout/
 
