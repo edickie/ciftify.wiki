@@ -29,8 +29,7 @@ SITE='Utah'
 
 #load the ciftify environment
 module load gnu-parallel/20140622
-module use -a ${HOME}/quarantine/modules
-module load edickie_quarantine
+module load /home/a/arisvoin/edickie/quarantine/modules/edickie_quarantine
 module load freesurfer/5.3.0
 module load FSL/5.0.9
 module load Xlibraries ## this is now a prereq for connectome-workbench
