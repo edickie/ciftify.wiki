@@ -54,5 +54,38 @@ fs2hcp.py (by default) takes an input in "native" space. It uses FSL's FLIRT to 
 
 You can use the following options to adjust the registration settings.
 
-#### 1. If your functional data is already in MNI space
+#### 1. Specify a 3D image to use for registration
+
+In this option is not specified, fs2hcp will use the temporal mean the input 4D fMRI image and use that for registration to the T1w Image. This may not be the ideal case because the preprocessed fMRI image may have less contrast between grey matter/white matter/CSF that earlier steps of your preprocessing pipeline (due to signal rescaling during your preprocessing). You can specific an image for registration using the `--FLIRT-template` option.
+
+```sh
+## where func_for_registation.nii.gz is the 3D image to use for registration
+func2hcp.py --FLIRT-template func_for_registation.nii.gz <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+```
+
+#### 2. Change the FLIRT settings
+
+The options `--FLIRT-dof` and `--FLIRT-cost` can be used to change the FLIRT degree of freedom and cost functions
+
+example...run flirt using 6 degrees of freedom (default is 12)
+```sh
+func2hcp.py --FLIRT-dof 6 <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+``` 
+
+#### 3. Skip MNI transformation all together.
+
+If your functional data (<func.nii.gz>) is already in MNI space. You can skip the MNI transform stage.
+*Note: this is not recommended for novice users. You want to insure that your MNI transformed functional data is aligned (as well as possible) with the MNI transformed T1w image in the HCP folder (<HCP_DATA>/<subject>/MNINonLinear/T1w.nii.gz)*
+
+```sh
+func2hcp.py --no-MNItransform <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+```
+If your MNI resampled data does not have 2X2x2 voxel size, you can specify an additional option to indicated the resolution of the input image (note: this must be isotropic)
+
+For example, if you fMRI voxel size was 3x3x3mm...
+```sh
+func2hcp.py --no-MNItransform --FinalfMRIResolution 3 <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+```
+
+
   
