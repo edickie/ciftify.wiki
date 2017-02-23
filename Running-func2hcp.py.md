@@ -48,6 +48,15 @@ func2hcp.py <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
 func2hcp.py --hcp-data-dir /path/to/top/hcp/directory/ <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
 ``` 
 
+## Adding an extra "dilation" step
+
+This is an option that I added myself, but is totally optional.  It identifies those areas where the surface projection is poorer and adds extra "dilation" (i.e. smoothing) into those areas.  The "poorer" areas are defined as those where the signal intensity is below a specified percentile rank, in comparison with the intensities across the rest of the surface. This has been applied to the ABIDE sample hcp preprocessing with a specified percentile of 4.
+
+```sh
+## run extra smoothing for voxels with an intensity below the 4th percentile
+func2hcp.py --DilateBelowPct 4 <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+```
+
 ## Specifying settings for the transform to MNI space
 
 fs2hcp.py (by default) takes an input in "native" space. It uses FSL's FLIRT to register the image to the "native" space anatomical, and concatenates these transforms registrations already in the hcp folder (created by fs2hcp.py). The concatenated transforms are applied to the functional data and data is resampled to 2x2x2mm before projection for the HCP surfaces.
