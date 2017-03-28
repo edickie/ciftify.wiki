@@ -1,5 +1,9 @@
 fs2hcp.py will convert any freesurfer recon-all output folder into an HCP style folder structure.
 
+This is adapted from sections of minimal processing pipeline described [in this article](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3720813/) and [available in this github repo](https://github.com/Washington-University/Pipelines/releases).
+
+
+
 ```
 Usage:
   func2hcp.py [options] <Subject>
