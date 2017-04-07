@@ -50,10 +50,13 @@ If recon-all did not finish. The surface files might not exist... so they are no
 A completely black image may be seen is recon-all failed very early in the pipeline..
 ![black](https://github.com/edickie/docpics/blob/master/recon-all-qc/aparc.png?raw=true)
 For a very poor quality anatomical. The surface will look shrivelled up.
+![really bad](https://github.com/edickie/docpics/blob/master/recon-all-qc/combined_kindask.png?raw=true)
 
-Sometimes when brain masking fails during recon-all in a part of the brain, than area of the brain will be stretched strangely in the underlying image.
+Sometimes when brain masking fails during recon-all in a part of the brain, than area of the brain will be stretched strangely in the underlying image. (image to come)
 
 If the gray matter is missing part of the occipital lobe, the back of the brain will look split apart on the bottom view (far right)
+![bad occipital](https://github.com/edickie/docpics/blob/master/recon-all-qc/combined_backbad.png?raw=true)
+
 
 ## The Sagittal Surface Outline View
 
