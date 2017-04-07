@@ -47,8 +47,8 @@ trap cleanup_ramdisk EXIT
 for qcmode in "native" "MNIfsaverage32k"; do
   ## run the QC - note it's a little faster because we are running the snaps generation in parallel across subjects
   qcdir="qc_${projectname}_${qcmode}"
-  parallel -j 4 "cifti-vis-recon-all snaps ${qcmode} --qcdir ${tmpdir}/${qcdir} {}" ::: $subjects
-  cifti-vis-recon-all index ${qcmode} --qcdir ${tmpdir}/${qcdir}
+  parallel -j 4 "cifti_vis_recon_all snaps ${qcmode} --qcdir ${tmpdir}/${qcdir} {}" ::: $subjects
+  cifti_vis_recon_all index ${qcmode} --qcdir ${tmpdir}/${qcdir}
 
   ## move the data from the ramdisk back to HCP_DATA
   cd ${tmpdir}
