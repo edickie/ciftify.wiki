@@ -5,6 +5,6 @@
 * **QC Visualization Tools**
   * ciftify-vis-recon-all
      * [[Usage | Running cifti-vis-recon-all ]]
-     * [QC tips]
+     * [[QC tips | recon-all-QC-tips]]
 * **Useful Scripts**
   * [[ Freesurfer's recon-all on cluster ]]
