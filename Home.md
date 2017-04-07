@@ -1,7 +1,12 @@
 Welcome to the ciftify wiki!
 
 Topics:
-
-1. [Running recon-all on a cluster](https://github.com/edickie/ciftify/wiki/Freesurfer's-recon-all-on-cluster)
-2. [Running fs2hcp](https://github.com/edickie/ciftify/wiki/Running-fs2hcp)
-3. [Running cifti-vis-recon-all](https://github.com/edickie/ciftify/wiki/Running-cifti-vis-recon-all)
+* **Conversion Tools**
+  * [[fs2hcp.py usage]]
+  * [[func2hcp.py usage | Running func2hcp.py ]]
+* **QC Visualization Tools**
+  * ciftify-vis-recon-all
+     * [[Usage | Running cifti-vis-recon-all ]]
+     * [[QC tips | recon-all-QC-tips]]
+* **Useful Scripts**
+  * [[ Freesurfer's recon-all on cluster ]]
