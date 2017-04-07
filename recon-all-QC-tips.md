@@ -14,10 +14,10 @@ If the qc pages are on your local system you can view them using your browser
 firefox /path/to/hcp/data/qc_MNIfsaverage32k/index.html
 ```
 My QC workflow is:
-1. Scroll through the [CombineView Index Pages](#the-combined-QC-view)
-   + if any image looks odd, click on that subject to view the single subject view and investigate further
-2. Scroll through the [Sagittal Surface Outline View](#-The-Sagittal-Surface-Outline-View)
-   + if any image looks odd, click on that subject to view the single subject view and investigate further
+1. Scroll through the [CombineView Index Pages](#the-combined-qc-view)
+   + if any image looks odd, click on that subject to view the [single subject view](#single-subject-view) and investigate further
+2. Scroll through the [Sagittal Surface Outline View](#the-sagittal-surface-outline-view)
+   + if any image looks odd, click on that subject to view the [single subject view](#single-subject-view) and investigate further
 
 Throughout this process. Make notes about any poor scans in a separate document. 
 
