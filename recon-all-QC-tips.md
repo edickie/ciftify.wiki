@@ -6,6 +6,32 @@ This is actually quite useful for visual QC because:
 1. All subjects are oriented the same way - which makes outliers easier to spot.
 2. Some errors in tissue classification will get exaggerated by the MNI transform - making them easier to spot here.  
 
+## My QC workflow
+
+If the qc pages are on your local system you can view them using your browser
+
+```sh
+firefox /path/to/hcp/data/qc_MNIfsaverage32k/index.html
+```
+My QC workflow is:
+1. Scroll through the [CombineView Index Pages](#the-combined-QC-view)
+   + if any image looks odd, click on that subject to view the single subject view and investigate further
+2. Scroll through the [Sagittal Surface Outline View](#-The-Sagittal-Surface-Outline-View)
+   + if any image looks odd, click on that subject to view the single subject view and investigate further
+
+Throughout this process. Make notes about any poor scans in a separate document. 
+
+## Single Subject View
+
+The single subject views shows all snapshots taken from this subject in one page. The views are (from top to bottom). 
+
+1. **aparc**: A surface reconstruction (medial and lateral views)
+2. **SurfOutlineAxial**: Axial anatomical slices with the surfaces shown (white surface - blue, pial surface - lime green)
+3. **SurfOutlineCoronal**: Coronal anatomical slices with the surfaces shown  (white surface - blue, pial surface - lime green)
+4. **SurfOutlineSagittal**:  Sagittal anatomical slices with the surfaces shown (white surface - blue, pial surface - lime green)
+5. **CombinedView**: the surface reconstruction on top of the anatomical. Lateral (L and R) and Dorsal and Vental views.
+![singlesubjectview](https://github.com/edickie/docpics/blob/master/recon-all-qc/SingleSubject_demoview.png?raw=true)
+
 ## The combined QC view
 
 This index page shows the surface reconstruction of the brain (labeled using the aparc atlas) with the T1w Image. You see the brain from the 1) Left Side, 2) Right Side 3) Top View 4) Bottom View
@@ -55,6 +81,3 @@ The temporal pole is not ideal.
 ![sligthoff](https://github.com/edickie/docpics/blob/master/recon-all-qc/temporalpole_slightoff.png?raw=true)
 
 
-### Single Subject View
-
-![singlesubjectview](https://github.com/edickie/docpics/blob/master/recon-all-qc/SingleSubject_demoview.png?raw=true)
