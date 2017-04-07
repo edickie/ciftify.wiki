@@ -39,13 +39,21 @@ In the above image, all of the participants pass visual QC.
 
 #### Examples of QC fails 
 
+A key place to look are the two temporal poles. Surface reconstruction in these area can fail.
+![temporalpole](https://github.com/edickie/docpics/blob/master/recon-all-qc/largetemporalpoleloss.png?raw=true)
 
+![jaggedsaggitall](https://github.com/edickie/docpics/blob/master/recon-all-qc/temporalpole_orjaggedfrontal.png?raw=true)
+For this participant, the surface reconstruction in the aparc view looks jagged (especially in the orbital frontal cortex)
+![jaggedfrontal](https://github.com/edickie/docpics/blob/master/recon-all-qc/jagged_frontal_pole.png?raw=true)
 
 #### Examples of QC - not ideal
 
 The temporal pole is not ideal.
 
 ![righttemporalpole](https://github.com/edickie/docpics/blob/master/recon-all-qc/anothertemporalpole.png?raw=true)
+![temporalpole](https://github.com/edickie/docpics/blob/master/recon-all-qc/maybe_temporal_pole_off.png?raw=true)
+![sligthoff](https://github.com/edickie/docpics/blob/master/recon-all-qc/temporalpole_slightoff.png?raw=true)
+
 
 ### Single Subject View
 
