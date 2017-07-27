@@ -20,30 +20,30 @@ Click on the "neurosynth_maps" folder and then select both files and click "Open
 + working_memory_pFgA_z_FDR_0.01.nii.gz
 + working_memory_pFgA_z_FDR_0.01.dscalar.nii  
 
+## Getting our tabs in order..
 
+1. Click on the first tab **(1) Montage**
+  + at the bottom you should see the "Overlay toolbox".
+    + click on the top toggle under "File" and select the "working_memory_pFgA_z_FDR_0.01.dscalar.nii"
+     + make sure it is checked on
+    + click on the bottom toggle and select the "S900.sulc_MSMAll.32k_fs_LR.dscalar.nii"
+     + and check it on
 
-2. In the first tab (1) Montage At the bottom you should see the "Overlay toolbox".
--click on the top toggle under "File" and select the "working_memory_pFgA_z_FDR_0.01.dscalar.nii"
-  + make sure it is checked on
--click on the bottom toggle and select the "S900.sulc_MSMAll.32k_fs_LR.dscalar.nii"
-  + and check it on
+2. Click on the **(2) Volume tab**:
+   + At the bottom **Overlay Toolbox** - Select **Layers** Tab:
+     + For the top layer - toggle the "File" to *working_memory_pFgA_z_FDR_0.01.nii.gz*
+     + click on the wrench to the left of the filename to open up the "Overlay and Map Settings"
+     + In "Overlay and Map Settings", change the Palette (middle left toggle) to "PSYCH"
+   + Click on the "Vol/Surf Outline" Tab:
+     + Click on the outlines for the white and pial surfaces..
+        + * *Note:* the locations of the group "white and "pial" average surfaces, are they where you expected them to be??*
+   + At the top of the screen in the "Slice Plane" section, click on the "All" button to show all three views..
+   + Click around the image to explore it a little.. note every time you click, the "Information toolbox" will pop up to tell you the intensity values at the curser..
+   + keep clicking around until you have chosen your favorite view of the images
 
-2. Click on the (2) Volume tab:
-In the Overlay Toolbox - Layers Tab:
-+ For the top layer - toggle the "File" to "working_memory_pFgA_z_FDR_0.01.nii.gz"
-  + click on the wrench to the left of the filename to open up the "Overlay and Map Settings"
-  + In "Overlay and Map Settings", change the Palette (middle left toggle) to "PSYCH"
-Click on the "Vol/Surf Outline" Tab:
-+ Click on the outlines for the white and pial surfaces..Note the locations of the group "white and "pial" average surfaces, are they where you expected them to be??
+3. Close the Tabs (3) All, (4) CortexLeft and (5)CortexRight
 
-At the top of the screen in the "Slice Plane" section, click on the "All" button to show all three views..
-
-Click around the image to explore it a little.. note every time you click, the "Information toolbox" will pop up to tell you the intensity values at the curser..
-+ keep clicking around until you have chosen your favorite view of the images
-
-Close the Tabs (3) All, (4) CortexLeft and (5)CortexRight
-
-From the Files menu: Click on View -> Enter Tile Tabs
+4. From the File menu: Click on **View -> Enter Tile Tabs**
 
 + move the (2) Volume Tab to the Left of the (1) Montage Tab by clicking and dragging
  
