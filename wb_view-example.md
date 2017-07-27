@@ -1,5 +1,5 @@
 # building a figure in wb_view
-
+![Pretty Figure](https://github.com/edickie/docpics/blob/master/wb_view_demo/final_figure.png)
 ## Step 1: open wb_view
 
 When you see the splash screen click "Skip", we will load the files manually..
@@ -57,9 +57,12 @@ Click on the wrench beside the top layer of the overlay toolbox to open the "Ove
 + change the Pos Max "Fixed" value to 8.5
 + Uncheck "Negative" so that only Positive Values are showing  
 
+![Palette Change](https://github.com/edickie/docpics/blob/master/wb_view_demo/palette_change.png)
+
 Now do the same for the dscalar image..
 
 ## Add the RSN networks to the background of the surface view..
+
 + Load the Yeo 7 Network Atlas: File -> Open File (Select null_WG33/RSN-networks.32k_fs_LR.dlabel.nii)
 + Click on the (1) Montage Tab
 + In the overlay toolbox, toggle the middle overlap to "RSN-networks.32k_fs_LR.dlabel.nii" and click the checkbox to display it
@@ -69,6 +72,8 @@ Now do the same for the dscalar image..
 + Now click on the Briefcase Icon on the top right corner to open the Features Toolbox 
    + Turn all labels off by click the All: "Off" button
    + Under the 7 RSN Networks.. Menu check the 7Networks_6 label..
+
+![Features Toolbox](https://github.com/edickie/docpics/blob/master/wb_view_demo/features_toolbox.png)
 
 ## Add some labels to the figure
 
