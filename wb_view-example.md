@@ -51,6 +51,7 @@ From the Files menu: Click on View -> Enter Tite Tabs
  
 ## make the colour scales of the two images match
 
-
+It seems like a color scale of 3 to 8 sounds reasonable let's do this for both images:
+Click on the wrench beside the top layer of the overlay toolbox to open the "Overlay and Map Settings toolbox. 
 
 
