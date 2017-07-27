@@ -7,22 +7,20 @@ When you see the splash screen click "Skip", we will load the files manually..
 Click on **File -> Open File** to open the file browser
 *Note: the filter (at the bottom) is set to only show you *.spec files...* Click on this and switch to "Any Files" 
 Click on "null_WG33" and select all files (CRTL-A) and click "Open".
-RSN-networks.32k_fs_LR.dlabel.nii
-S900_AverageT1w_restore.nii.gz
-S900.L.white_MSMAll.32k_fs_LR.surf.gii
-S900.L.pial_MSMAll.32k_fs_LR.surf.gii
-S900.L.very_inflated_MSMAll.32k_fs_LR.surf.gii
-S900.R.pial_MSMAll.32k_fs_LR.surf.gii
-S900.R.very_inflated_MSMAll.32k_fs_LR.surf.gii
-S900.R.white_MSMAll.32k_fs_LR.surf.gii
-S900.sulc_MSMAll.32k_fs_LR.dscalar.nii
++ S900_AverageT1w_restore.nii.gz
++ S900.L.white_MSMAll.32k_fs_LR.surf.gii
++ S900.L.pial_MSMAll.32k_fs_LR.surf.gii
++ S900.L.very_inflated_MSMAll.32k_fs_LR.surf.gii
++ S900.R.pial_MSMAll.32k_fs_LR.surf.gii
++ S900.R.very_inflated_MSMAll.32k_fs_LR.surf.gii
++ S900.R.white_MSMAll.32k_fs_LR.surf.gii
++ S900.sulc_MSMAll.32k_fs_LR.dscalar.nii
 
 Click on the "neurosynth_maps" folder and then select both files and click "Open"
-working_memory_pFgA_z_FDR_0.01.nii.gz
-working_memory_pFgA_z_FDR_0.01.dscalar.nii  
++ working_memory_pFgA_z_FDR_0.01.nii.gz
++ working_memory_pFgA_z_FDR_0.01.dscalar.nii  
 
-Later we will open:
-RSN-networks.32k_fs_LR.dlabel.nii
+
 
 2. In the first tab (1) Montage At the bottom you should see the "Overlay toolbox".
 -click on the top toggle under "File" and select the "working_memory_pFgA_z_FDR_0.01.dscalar.nii"
@@ -45,13 +43,55 @@ Click around the image to explore it a little.. note every time you click, the "
 
 Close the Tabs (3) All, (4) CortexLeft and (5)CortexRight
 
-From the Files menu: Click on View -> Enter Tite Tabs
+From the Files menu: Click on View -> Enter Tile Tabs
 
 + move the (2) Volume Tab to the Left of the (1) Montage Tab by clicking and dragging
  
 ## make the colour scales of the two images match
 
 It seems like a color scale of 3 to 8 sounds reasonable let's do this for both images:
-Click on the wrench beside the top layer of the overlay toolbox to open the "Overlay and Map Settings toolbox. 
+Click on the wrench beside the top layer of the overlay toolbox to open the "Overlay and Map Settings toolbox.
++ Turn on the threshold and change to set to 3.5
++ change the palette to "PSYCH"
++ change the palette to from "Percent" to "Fixed"
++ change the Pos Max "Fixed" value to 8.5
++ Uncheck "Negative" so that only Positive Values are showing  
 
+Now do the same for the dscalar image..
+
+## Add the RSN networks to the background of the surface view..
++ Load the Yeo 7 Network Atlas: File -> Open File (Select null_WG33/RSN-networks.32k_fs_LR.dlabel.nii)
++ Click on the (1) Montage Tab
++ In the overlay toolbox, toggle the middle overlap to "RSN-networks.32k_fs_LR.dlabel.nii" and click the checkbox to display it
++ Click on the wrench beside the RSN-Networks to open the "Overlay and Map Settings toolbox"
+   + Note: now that we are dealing with label data..the "Labels" dialog is visible instead
+   + change the "Drawing Type" to "Outline Color"
++ Now click on the Briefcase Icon on the top right corner to open the Features Toolbox 
+   + Turn all labels off by click the All: "Off" button
+   + Under the 7 RSN Networks.. Menu check the 7Networks_6 label..
+
+## Add some labels to the figure
+
+-In the Mode Section of the Toolbar Click the "Annotate" Button
+  + The Annotation let's you add Text, Objects and Images directly into the scene
+  + You have 4 option for how to anchor the object you would like to add
+      + St: Anchor to an MNI coordinate
+      + Sf: Anchor to a surface vertex
+      + T: Anchor to a location within a tab
+      + W: Anchor to a location within the whole window (or figure)
+   + For this example let's add text ('T') anchored to the window (W) After clicking on these buttons click on the location where you would like to add text and a text box should pop up.
+   + Add the text "Working Memory (neurosynth.org)
+
+## Save your figure into a scene!
+
++ Click on the directors slate (top right corner) to open the "Scene's Dialogue"
++ Click on "new" to create a new scene file..PUT is one directory above the source files you have loaded
++ Click "Add" to add you new figure to the scene file
+ 
+## Save everything you have done
+
+In the file menu, click on File -> Save/Manage Files -> Save Checked Files
++ also save the changes you have made to the palette for the working memory maps..
+
+## And we are done
 
