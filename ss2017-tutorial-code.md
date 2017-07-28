@@ -23,6 +23,8 @@ echo $SCRATCH
 rsync -a <USERNAME>@login.scinet.utoronto.ca:<SCRATCH>/neurosynth_maps ~/neurosynth_maps
 ```
 
+Go [to this page](https://github.com/edickie/ciftify/wiki/wb_view-example) for instructions on building a visualization with this dataset.. 
+
 --------
 
 ## submitting recon-all for all subjects
