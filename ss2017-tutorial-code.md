@@ -23,6 +23,38 @@ echo $SCRATCH
 rsync -a <USERNAME>@login.scinet.utoronto.ca:<SCRATCH>/neurosynth_maps ~/neurosynth_maps
 ```
 
+--------
+
+## submitting recon-all for all subjects
+
+Note: when you download from the public server the nifti file is deep in a directory tree..
+abide_nii/Pitt_50002/Pitt_50002/scans/anat/resources/NIfTI/files/mprage.nii
+abide_nii/Pitt_50002/Pitt_50002/scans/rest/resources/NIfTI/files/rest.nii
+
+## using qbatch to run ciftify_recon_all on all subjects
+```sh
+source /scinet/course/ss2017/21_hcpneuro/ciftify_env.sh
+export QBATCH_PPJ=8                   # requested processors per job
+export QBATCH_CHUNKSIZE=$QBATCH_PPJ    # commands to run per job
+export QBATCH_CORES=$QBATCH_PPJ        # commonds to run in parallel per job
+export QBATCH_SYSTEM="pbs"             # queuing system to use ("pbs", "sge", or "slurm")
+export QBATCH_NODES=1                  # (PBS-only) nodes to request per job
+
+module unload gnu-parallel
+module load gnu-parallel/20140622
+
+export SUBJECTS_DIR=/scinet/course/ss2017/21_hcpneuro/data/freesurfer/
+export HCP_DATA=${SCRATCH}/hcp_course/hcp/
+
+mkdir -p ${HCP_DATA}
+SUBJECTS=`cd $SUBJECTS_DIR; ls -1d Pitt_5????`
+cd $HCP_DATA
+
+parallel "echo ciftify_recon_all {}" ::: $SUBJECTS | \
+    qbatch --walltime 1:00:00 -c 4 -j 4 --ppj 8 -N fs62hcp -
+```
+-------
+
 ## running fs2hcp on one subject
 ```sh
 source /scinet/course/ss2017/21_hcpneuro/ciftify_env.sh ## only if this has not been done
@@ -31,12 +63,6 @@ ciftify_recon_all --debug \
   --hcp-data-dir ${SCRATCH}/hcp_course/hcp/ \
   Pitt_50002
 ```
-
-## submitting recon-all for all subjects
-
-Note: when you download from the public server the nifti file is deep in a directory tree..
-abide_nii/Pitt_50002/Pitt_50002/scans/anat/resources/NIfTI/files/mprage.nii
-abide_nii/Pitt_50002/Pitt_50002/scans/rest/resources/NIfTI/files/rest.nii
 
 ```sh
 #load the environment
@@ -59,28 +85,7 @@ parallel "echo recon-all -subject {} -i ${NIIDIR}/{}/{}/scans/anat/resources/NIf
   qbatch --walltime 16:00:00 -c 2 -j 2 --ppj 8 -N fs_abide -
 ```
 
-## using qbatch to run ciftify_recon_all on all subjects
-```sh
-source /scinet/course/ss2017/21_hcpneuro/ciftify_env.sh
-export QBATCH_PPJ=8                   # requested processors per job
-export QBATCH_CHUNKSIZE=$QBATCH_PPJ    # commands to run per job
-export QBATCH_CORES=$QBATCH_PPJ        # commonds to run in parallel per job
-export QBATCH_SYSTEM="pbs"             # queuing system to use ("pbs", "sge", or "slurm")
-export QBATCH_NODES=1                  # (PBS-only) nodes to request per job
-
-module unload gnu-parallel
-module load gnu-parallel/20140622
-
-export SUBJECTS_DIR=/scinet/course/ss2017/21_hcpneuro/data/freesurfer/
-export HCP_DATA=${SCRATCH}/hcp_course/hcp/
-
-mkdir -p ${HCP_DATA}
-SUBJECTS=`cd $SUBJECTS_DIR; ls -1d Pitt_5????`
-cd $HCP_DATA
-
-parallel "echo ciftify_recon_all {}" ::: $SUBJECTS | \
-    qbatch --walltime 1:00:00 -c 4 -j 4 --ppj 8 -q qteach -N fs62hcp -
-```
+-------
 
 ## running recon-all qc
 ```sh
@@ -96,6 +101,7 @@ source /scinet/course/ss2017/21_hcpneuro/ciftify_env.sh
 module load gnu-parallel/20140622
 bash /scinet/course/ss2017/21_hcpneuro/scripts/run_recon_all_qc_scinet.sh
 ```
+--------
 
 ## running func2hcp on one subject (Pitt_50002)..
 ```sh
@@ -148,32 +154,58 @@ source /scinet/course/ss2017/21_hcpneuro/ciftify_env.sh
 module load gnu-parallel/20140622
 bash /scinet/course/ss2017/21_hcpneuro/scripts/run_fmri_qc_scinet.sh
 ```
+----------------------
+
+# Section 2: doing stuff with cifti files
 
 ## prepping for and running palm
+
+### step 1 if to concatenate your data
+
 ```sh
 ### step one..combine them...
 wb_shortcuts -cifti-concatenate -map 1 $SCRATCH/hcp_course/dmn_concat.dscalar.nii /scinet/course/ss2017/21_hcpneuro/data/DMN_seedmaps/*_net7.dscalar.nii
 
+## let's also create a mean image while were at it..
 wb_command -cifti-reduce \
   $SCRATCH/hcp_course/dmn_concat.dscalar.nii \
   MEAN \
   $SCRATCH/hcp_course/dmn_mean.dscalar.nii  
+```
 
+## setting up for your palm run
 
-## concatnate the files (above)
-## we did this before...but let's cp the file into the palm directory to make it easier..
+To threshold our cluster by their size, we need to calculate mean vertexwise surface area maps for our population,
+We are going to use the midthickness files from the 32k surfaces that of the same subjects. The steps are
+
+1. calculate the surface area for each subject in your dataset
+2. concatenate those subject surface area files together 
+3. use "reduce" to average across subjects
+
+```sh
+## create the output directory
 mkdir $SCRATCH/hcp_course/palm
 
-
 ## calculate the vertex areas for each subject
-mkdir $SCRATCH/hcp_course/palm/tmp
-HCP_DATA=${SCRATCH}/hcp_course/hcp/
+mkdir $SCRATCH/hcp_course/palm/tmp ## temporary directoy
+
+
+HCP_DATA=${SCRATCH}/hcp_course/hcp/ #change this shared outputs..
+
+## step one..calculate surface area for each subject
 SUBJECTS=`cd $HCP_DATA; ls -1d Pitt_5????`
 parallel "wb_command -surface-vertex-areas ${HCP_DATA}/{1}/MNINonLinear/fsaverage_LR32k/{1}.{2}.midthickness.32k_fs_LR.surf.gii ${SCRATCH}/hcp_course/palm/tmp/{1}_{2}_midthick_va.shape.gii" ::: $SUBJECTS ::: 'L' 'R'
 
+## step two..concatenate subjects 
 parallel -j 2 "wb_shortcuts -metric-concatenate -map 1  ${SCRATCH}/hcp_course/palm/tmp/concat_{}_midthick_va.func.gii ${SCRATCH}/hcp_course/palm/tmp/*_{}_midthick_va.shape.gii" ::: 'L' 'R'
-parallel -j 2 "wb_command -metric-reduce ${SCRATCH}/hcp_course/palm/tmp/concat_{}_midthick_va.func.gii   MEAN ${SCRATCH}/hcp_course/palm/mean_{}_midthick_va.func.gii" ::: 'L' 'R'
 
+## calculate the average from the concatenated file
+parallel -j 2 "wb_command -metric-reduce ${SCRATCH}/hcp_course/palm/tmp/concat_{}_midthick_va.func.gii   MEAN ${SCRATCH}/hcp_course/palm/mean_{}_midthick_va.func.gii" ::: 'L' 'R'
+```
+
+### ok we have are ready for our analysis! Separate -> Run -> Recombine
+
+```
 ## separate the stuffs..
 cp $SCRATCH/hcp_course/dmn_concat.dscalar.nii $SCRATCH/hcp_course/palm/
 cd $SCRATCH/hcp_course/palm/
@@ -182,15 +214,20 @@ wb_command -cifti-separate dmn_concat.dscalar.nii COLUMN \
   -metric CORTEX_LEFT dmn_concat_L.func.gii \
   -metric CORTEX_RIGHT dmn_concat_R.func.gii
 
+## we need to change the encoding on the gifti surfaces
 parallel -j 2 "wb_command -gifti-convert BASE64_BINARY dmn_concat_{}.func.gii dmn_concat_{}.func.gii" ::: 'L' 'R'
 
+## ok also we need average surfaces...we'll copy the S900 average of ciftify
 cp $CIFTIFY_TEMPLATES/HCP_S900_GroupAvg_v1/S900.*.midthickness_MSMAll.32k_fs_LR.surf.gii  $SCRATCH/hcp_course/palm/
 
+## loading the palm software
 # module unload intel
 # module load intel/15.0.2 gcc hdf5 octave/3.8.1
 module load gcc intel/16.0.0 gnuplot/4.6.1 hdf5 gotoblas octave/3.4.3
+export PATH:${PATH}:/scinet/course/ss2017/21_hcpneuro/palm/palm-alpha106/
 
-/scinet/course/ss2017/21_hcpneuro/palm/palm-alpha106/palm -i dmn_concat_sub.nii -o results_sub -T -logp -n 10
+## run a one sample t-test in palm
+palm -i dmn_concat_sub.nii -o results_sub -T -logp -n 10
 for hemi in L; do
 /scinet/course/ss2017/21_hcpneuro/palm/palm-alpha106/palm \
   -i dmn_concat_${hemi}.func.gii \
@@ -200,7 +237,7 @@ for hemi in L; do
   -logp -n 10
 done
 
-
+## recombine a palm output into cifti files
 wb_command -cifti-create-dense-from-template \
   dmn_concat.dscalar.nii results_merged_tfce_tstat_fwep_c1.dscalar.nii \
   -volume-all results_sub_tfce_tstat_fwep_c1.nii \
