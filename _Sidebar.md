@@ -5,7 +5,7 @@
      * [[Usage | Running-cifti_vis_recon_all ]]
      * [[QC tips | recon-all-QC-tips]]
 * **cifti**-**f**or-**y**our **fmri** data
-  * [[ciftify_subject_fmri usage | ciftify_subject_fmri ]]
+  * [[Running-ciftify_subject_fmri ]]
   * QC cifti_vis_fmri
      * [[Usage | Running-cifti_vis_fmri ]]
      * [[QC tips | cifti_vis_fmri_QC-tips]]
