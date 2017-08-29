@@ -10,16 +10,13 @@
      * [[Usage | Running-cifti_vis_fmri ]]
      * [[QC tips | cifti_vis_fmri_QC-tips]]
      * [[ cifti_vis_RSN ]]
-
 * **cifti**-**f**or-**y**our legacy results/atlases
   * [[ciftify_vol_result ]]
   * [[ cifti_vis_map ]]
-
 * **cifti based Analysis Helper Functions**
   * [[ciftify_meants ]]
   * [[ciftify_seed_corr]]
   * [[ciftify_surface_rois]]
   * [[ciftify_peaktable ]]
-
 * **Useful Scripts**
   * [[ Freesurfer's recon-all on cluster ]]
