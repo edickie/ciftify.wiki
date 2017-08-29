@@ -1,4 +1,4 @@
-## func2hcp
+## ciftify_subject_fmri
 
   + Will project a nifti functional scan to a cifti .dtseries.nii in that subjects hcp analysis directory
   + The subject's hcp analysis directory is created by runnning fs2hcp on that participants freesurfer output
@@ -12,7 +12,6 @@
    + corresponds to the name of folder inside the `HCP_DATA` directory for that subject
    + *Note: The HCP folder for this subject should have already been created using fs2hcp.py!!*
  + **NameOffMRI**: an output prefix for the fMRI data in the HCP folder
- + **SmoothingFWHM**: the FWHM for the smoothing kernel
 
 ### Outputs (default settings):
 
@@ -36,16 +35,16 @@ The main output is a cifti dtseries.nii file ending with the following naming, i
 
 #### 1. the default
 
-Running fs2hcp.py when you have after defining an `HCP_DATA` environment variable
+Running ciftify_subject_fmri when you have after defining an `HCP_DATA` environment variable
 
 ```sh
 export HCP_DATA=/path/to/top/hcp/directory/
-func2hcp.py <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+ciftify_subject_fmri <func.nii.gz> <Subject> <NameOffMRI>
 ```
 #### 2. Without an HCP_DATA environment variable
 
 ```sh
-func2hcp.py --hcp-data-dir /path/to/top/hcp/directory/ <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+ciftify_subject_fmri --hcp-data-dir /path/to/top/hcp/directory/ <func.nii.gz> <Subject> <NameOffMRI> 
 ``` 
 
 ## Adding an extra "dilation" step
@@ -54,7 +53,7 @@ This is an option that I added myself, but is totally optional.  It identifies t
 
 ```sh
 ## run extra smoothing for voxels with an intensity below the 4th percentile
-func2hcp.py --DilateBelowPct 4 <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+ciftify_subject_fmri --DilateBelowPct 4 <func.nii.gz> <Subject> <NameOffMRI> 
 ```
 
 ## Specifying settings for the transform to MNI space
@@ -69,7 +68,7 @@ In this option is not specified, fs2hcp will use the temporal mean the input 4D 
 
 ```sh
 ## where func_for_registation.nii.gz is the 3D image to use for registration
-func2hcp.py --FLIRT-template func_for_registation.nii.gz <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+ciftify_subject_fmri --FLIRT-template func_for_registation.nii.gz <func.nii.gz> <Subject> <NameOffMRI> 
 ```
 
 #### 2. Change the FLIRT settings
@@ -78,7 +77,7 @@ The options `--FLIRT-dof` and `--FLIRT-cost` can be used to change the FLIRT deg
 
 example...run flirt using 6 degrees of freedom (default is 12)
 ```sh
-func2hcp.py --FLIRT-dof 6 <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+ciftify_subject_fmri --FLIRT-dof 6 <func.nii.gz> <Subject> <NameOffMRI> 
 ``` 
 
 #### 3. Skip MNI transformation all together.
@@ -87,14 +86,9 @@ If your functional data (<func.nii.gz>) is already in MNI space. You can skip th
 *Note: this is not recommended for novice users. You want to insure that your MNI transformed functional data is aligned (as well as possible) with the MNI transformed T1w image in the HCP folder (<HCP_DATA>/<subject>/MNINonLinear/T1w.nii.gz)*
 
 ```sh
-func2hcp.py --no-MNItransform <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
+ciftify_subject_fmri --already-in-MNI <func.nii.gz> <Subject> <NameOffMRI> 
 ```
-If your MNI resampled data does not have 2X2x2 voxel size, you can specify an additional option to indicated the resolution of the input image (note: this must be isotropic)
 
-For example, if you fMRI voxel size was 3x3x3mm...
-```sh
-func2hcp.py --no-MNItransform --FinalfMRIResolution 3 <func.nii.gz> <Subject> <NameOffMRI> <SmoothingFWHM>
-```
 
 
   
