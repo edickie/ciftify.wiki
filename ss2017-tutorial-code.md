@@ -33,6 +33,27 @@ Note: when you download from the public server the nifti file is deep in a direc
 abide_nii/Pitt_50002/Pitt_50002/scans/anat/resources/NIfTI/files/mprage.nii
 abide_nii/Pitt_50002/Pitt_50002/scans/rest/resources/NIfTI/files/rest.nii
 
+```sh
+#load the environment
+module load use.experimental freesurfer/6.0.0
+module load anaconda3
+source activate /scinet/course/ss2017/16_mripython/conda_envs/mripython3.6 ## contains qbatch
+module load gnu-parallel/20140622
+
+## get the subjects list from the NIIDIR
+NIIDIR=/scinet/course/ss2017/21_hcpneuro/data/abide_nii
+SUBJECTS=`cd ${NIIDIR}; ls -1d Pitt_5????`
+
+## make the $SUBJECTS_DIR if it does not already exist
+export SUBJECTS_DIR=${SCRATCH}/hcp_course/FS6/
+mkdir -p $SUBJECTS_DIR
+
+## add now the magicks happen...pipes the subject list to the fs2hcp command to qbatch...
+cd $SUBJECTS_DIR
+parallel "echo recon-all -subject {} -i ${NIIDIR}/{}/{}/scans/anat/resources/NIfTI/files/mprage.nii -sd ${SUBJECTS_DIR} -all -parallel" ::: $SUBJECTS | \
+  qbatch --walltime 16:00:00 -c 2 -j 2 --ppj 8 -N fs_abide -
+```
+
 ## using qbatch to run ciftify_recon_all on all subjects
 ```sh
 source /scinet/course/ss2017/21_hcpneuro/ciftify_env.sh
