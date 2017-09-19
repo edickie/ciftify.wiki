@@ -26,7 +26,7 @@ Assuming your `HCP_DATA` folder contrains outputs of ciftify_recon_all are organ
 ```
 We would run generate QC outputs for `subject_01`, after setting the HCP_DATA environment variable using the following command.
 
-```
+```sh
 export HCP_DATA=/path/to/my/HCP_DATA   ## set the HCP_DATA environment variable
 cifti_vis_recon_all snaps subject_01
 ```
@@ -51,22 +51,22 @@ cifti_vis_recon_all index
 
 ## Optional Arguments
 
-Alternatively, the `HCP_DATA` directory location can be specified as an optional argument
+Alternatively, the `HCP_DATA` directory location can be specified as an optional argument. This will override the `$HCP_DATA` environment variable.
 
-```
-cifti_vis_recon_all snaps MNIfsaverage32k --hcp-data-dir /path/to/my/HCP_DATA subject_01
+```sh
+cifti_vis_recon_all snaps --hcp-data-dir /path/to/my/HCP_DATA subject_01
 ```
 
 By default, the qc visualizations will be written to a folder called `qc_recon_all` inside the `HCP_DATA` directory. Alternatively, the location of qc outputs can be set using the `--qcdir` option
 
-```
+```sh
 cifti_vis_recon_all snaps MNIfsaverage32k --qcdir /path/to/my/qc_outputs subject_01
 ```
 
 
 ## A little fancier, running on a cluster using gnu-parallel
 
-cifti-vis-recon-all is pretty input-output intensive. Which tends to make everything slower on a large cluster. (and cluster administrators very mad at you).  So this script first write the files to "ramdisk" (super fast local storage, at /dev/shm) then tars up all the qc images before writing them to disk.
+cifti_vis_recon_all is pretty input-output intensive. Which tends to make everything slower on a large cluster. (and cluster administrators very mad at you).  So this script first write the files to "ramdisk" (super fast local storage, at /dev/shm) then tars up all the qc images before writing them to disk.
 
 ```sh
 #!/bin/bash
