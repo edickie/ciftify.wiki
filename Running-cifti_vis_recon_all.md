@@ -31,7 +31,7 @@ export HCP_DATA=/path/to/my/HCP_DATA   ## set the HCP_DATA environment variable
 cifti_vis_recon_all snaps subject_01
 ```
 
-To run all subjects in the dataset and then build the index..
+## To run all subjects in the dataset and then build the index..
 
 ```
 export HCP_DATA=/path/to/my/HCP_DATA   ## set the HCP_DATA environment variable
