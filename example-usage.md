@@ -62,6 +62,7 @@ module load Freesurfer/6.0.0
 module load FSL/5.0.9-ewd
 module load connectome-workbench/1.2.3
 module load python/3.6_ciftify_01
+module load GNU_PARALLEL/20170122
 ```
 ## running ciftify_recon_all for participant sub-50004
 
@@ -91,8 +92,13 @@ cifti_vis_fmri index --hcp-data-dir /local_dir/ciftify
 
 ## using qbatch to run everybody
 
+
 ```sh
 export HCP_DATA=/local_dir/ciftify
 export SUBJECTS_DIR=/local_dir/ds000030_R1.0.4/derivatives/freesurfer
-SUBJECTS=`cd `
+SUBJECTS=`cd $SUBJECTS_DIR; ls -1d sub*`
 mkdir ${HCP_DATA}
+cd ${HCP_DATA}
+parallel "echo ciftify_recon_all {}" ::: $SUBJECTS |
+  qbatch --walltime '01:30:00' --ppj 6 -c 3 -j 3 -N ciftify1 -
+```
