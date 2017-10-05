@@ -57,12 +57,12 @@ ds000030_R1.0.4
 
 ## loading the ciftify package
 ```sh
-module load /KIMEL/quarantine/modules/quarantine
 module load Freesurfer/6.0.0
-module load FSL/5.0.9-ewd
-module load connectome-workbench/1.2.3
-module load python/3.6_ciftify_01
+module load FSL
 module load GNU_PARALLEL/20170122
+export PATH=$PATH:/imaging/home/workshop/guest10/workbench/bin_rh_linux64
+module load python/3.6_ciftify_01
+
 ```
 ## running ciftify_recon_all for participant sub-50004
 
