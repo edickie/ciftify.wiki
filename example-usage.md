@@ -23,23 +23,22 @@ top level and folders (label, mri, etc) sit below that.
 The fmriprep derivatives also are organized into a subfolder for each participant.
 Within these folders sit anatomical ("anat") and functional ("func") derivatives.
 For ciftify, we require the preprocessed fmri data in T1w ("native") space.
-In this example, we will select the resting state run. For participant sub-50004,
-this file is named "sub-50004_task-rest_bold_space-T1w_preproc.nii.gz"
+In this example, we will select the resting state run. For participant sub-50005,
+this file is named "sub-50005_task-rest_bold_space-T1w_preproc.nii.gz"
 
 ```
 ds000030_R1.0.4
 └── derivatives
     ├── fmriprep
-    │   ├── sub-50004
+    │   ├── sub-50005
     |   │   ├── anat
     │   │   └── func
     |   |       ├── sub-50004_task-rest_bold_space-T1w_preproc.nii.gz
     |   |       └── ...   
-    │   ├── sub-50005...
     │   ├── sub-50006...
-    │   └── sub-50007...
+    │   └── sub-...
     └── freesurfer
-        ├── sub-50004
+        ├── sub-50005
         │   ├── label
         │   ├── mri
         │   ├── scripts
@@ -48,10 +47,8 @@ ds000030_R1.0.4
         │   ├── tmp
         │   ├── touch
         │   └── trash
-        ├── sub-50005...
         ├── sub-50006...
-        ├── sub-50007...
-        └── sub-50008...
+        └── sub-...
 
 ```
 
@@ -127,7 +124,6 @@ done
 cifti_vis_recon_all index
 ```
 
+## Example outputs
 
-```
-
-```
+A zip file of the expected outputs for sub-50005 as well as QA images for sub-50004-sub-50008 can be downloaded from [here](https://drive.google.com/open?id=0B7RQvc5-M37_dVFNd09zTkhBTzA).
