@@ -2,7 +2,20 @@
 
 Presented at the Compute Ontario Summer School July 2017
 
+## Building a ciftify python env in your own SciNet home..
 
+```sh
+module load anaconda3
+conda create -n ciftify_v1.0.0 python=3.6
+source activate ciftify_v1.0.0
+conda install pandas
+conda install scikit-learn
+export LC_ALL=en_US.UTF-8
+pip install https://github.com/edickie/ciftify/archive/v1.0.0.tar.gz
+pip install qbatch    ## not a part of ciftify..but I use it the examples for submitting ciftify jobs to the queue
+pip install nilearn   ##  not necessary for ciftify.. but cool for some later analysis
+conda install jupyter ## not necessary, but useful for interactive python 
+``
 
 ## project a map from neursyth to the surface
 ```sh
