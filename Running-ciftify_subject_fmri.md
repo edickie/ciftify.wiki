@@ -1,3 +1,19 @@
+#This documentation has moved to: https://edickie.github.io/ciftify/#/03_cifti-for-your_fmri
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## ciftify_subject_fmri
 
   + Will project a nifti functional scan to a cifti .dtseries.nii in that subjects hcp analysis directory
