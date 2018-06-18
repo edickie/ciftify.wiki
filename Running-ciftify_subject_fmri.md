@@ -1,4 +1,4 @@
-#This documentation has moved to: https://edickie.github.io/ciftify/#/03_cifti-for-your_fmri
+# This documentation has moved to: https://edickie.github.io/ciftify/#/03_cifti-for-your_fmri
 
 
 
